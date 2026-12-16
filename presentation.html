@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Reproducible Research in R</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Andreas M. Brandmaier" />
+    <script src="presentation_files/header-attrs-2.32/header-attrs.js"></script>
+    <script src="presentation_files/xaringanExtra-progressBar-0.0.1/progress-bar.js"></script>
+    <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Reproducible Research in R
+]
+.subtitle[
+## How to do the same thing more than once
+]
+.author[
+### Andreas M. Brandmaier
+]
+.date[
+### RN4CB Reproducibility Seminar Series – Reproducibility Network for Computational Biology | 2026-12-14
+]
+
+---
+
+class: center, middle
+
+
+
+<style>.xe__progress-bar__container {
+  top:0;
+  opacity: 1;
+  position:absolute;
+  right:0;
+  left: 0;
+}
+.xe__progress-bar {
+  height: 4px;
+  background-color: #1C1C1C;
+  width: calc(var(--slide-current) / var(--slide-total) * 100%);
+}
+.remark-visible .xe__progress-bar {
+  animation: xe__progress-bar__wipe 200ms forwards;
+  animation-timing-function: cubic-bezier(.86,0,.07,1);
+}
+@keyframes xe__progress-bar__wipe {
+  0% { width: calc(var(--slide-previous) / var(--slide-total) * 100%); }
+  100% { width: calc(var(--slide-current) / var(--slide-total) * 100%); }
+}</style>
+
+
+
+
+
+
+# Reproducible Research
+
+# =
+
+# same data + same analysis
+
+# =
+
+# same results
+
+---
+class: inverse, center, middle
+
+# Why should we work reproducibly?
+---
+
+# Why should we work reproducibly?
+
+Many good reasons like 
+
+- Transparency
+- Trustworthiness
+- Replication
+
+&gt; Transparency and accessibility are central scientific values, and open, reproducible projects will increase the efficiency and veracity of knowledge accumulation (Bar-Anan and Nosek, 2012).
+
+---
+class: inverse, center, middle
+
+## Your closest collaborator is you six months ago, but you don’t reply to emails.
+
+
+.footnote[From Karl Broman's lecture on reproducibility, paraphrasing Mark Holden]
+
+---
+# Reproducibility of registered reports
+
+- In 62 registered reports only 41 had data available, and 37 had analysis scripts available (Obels, Lakens, Coles, Gottfried, and Green, 2020).
+
+--
+
+- The authors could execute only 31 of the scripts without error
+
+--
+
+- They reproduced the results of only 21 articles (within a reasonable time).
+
+---
+class: center, middle
+
+&lt;img src="img/frustrating.gif" alt="" width="30%" /&gt;
+
+
+.tiny[Meme by Aaron Peikert]
+
+---
+class: inverse, center, middle
+# What should be reproducible?
+---
+class: inverse, center, middle
+# Intuition: Everything
+
+(but keep that answer in mind...)
+---
+# How should we make our work reproducible?
+
+---
+
+# Sources of Failure of Reproduction
+
+.pull-right[ ![](img/markus-spiske-yUTgdQkbd7c-unsplash.jpg) ]
+
+1. **Multiple versions of scripts/data** (e.g., dataset has changed over, e.g., participant removed, filter added)
+
+--
+
+2. **Multiple scripts** in a pipeline; unclear which scripts should be executed in which order
+
+--
+
+3. **Copy&amp;paste errors** (e.g., inconsistency between reported result and reproduced result)
+
+--
+
+4. Broken **software dependencies** (e.g., analysis broken after update, missing package, just comes out differently on a different computer )
+
+
+---
+
+# Four Elements of Reproducibility
+
+.center[
+
+&lt;img src="img/nutshell.png" alt="" width="60%" /&gt;
+
+]
+
+.footnote[from Peikert and Brandmaier (2021)]
+
+---
+class: left, middle, clear, inverse
+background-image: url(img/neven-krcmarek-V4EOZj7g1gw-unsplash.jpg)
+background-position: right middle
+background-size: cover
+
+&lt;!-- -----------------------------
+
+Part 4: Dynamic Document Generation
+
+--------------------------------- --&gt;
+
+# &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Dynamic Document&lt;br&gt;Generation
+
+---
+class: inverse, middle, center
+# Problem: Copy-and-paste errors
+
+---
+
+# R Markdown Example
+
+.pull-left[
+![](img/screenshot_rmarkdown_raw.png)
+]
+..pull-right[
+![](img/screenshot_rmarkdown_rendered.png)
+]
+---
+
+# Number reporting (APA style) with papaja
+
+.pull-left[
+![](img/screenshot_rmarkdown_apa.png)
+]
+
+.pull-right[
+![](img/screenshot_rmarkdown_apa2.png)
+
+]
+
+---
+
+# Reporting statistics with papaja
+
+.pull-left[ ![](img/screenshot_rmarkdown_papaja1.png)]
+.pull-right[ ![](img/screenshot_rmarkdown_papaja2.png)]
+---
+
+
+class: left, middle, inverse
+background-image: url(http://3.bp.blogspot.com/-c7bI_n5oXd0/U7vTYArmRoI/AAAAAAAAKoQ/3JkxLM2PRKo/s1600/gospels-meme.jpg)
+background-position: right
+
+&lt;!-- -----------------------------
+
+Part 1: Version Control
+
+--------------------------------- --&gt;
+
+# Version Control
+
+---
+class: inverse, middle, center
+# Problem: Multiple versions of scripts/data
+
+---
+
+## Version control
+
+** manuscript_revised.docx **
+
+--
+
+** manuscript_revised_final.docx **
+
+--
+
+** manuscript_revised_final_commentsAB.docx **
+
+--
+
+** manuscript_revised_final_commentsAB_final.docx **
+
+
+---
+
+## Version control in a nutshell
+
+--
+
+### Version 1 → Version 2 → Version 3 → Current
+
+--
+
+### +
+
+### Time travel
+
+--
+
+### +
+
+### Change detection
+
+--
+
+### +
+
+### Tags
+
+---
+
+
+# In RStudio
+
+![](img/rstudio-git-screenshot.png)
+
+
+&lt;!-- -----------------------------
+
+Part 2: Dependency Management
+
+--------------------------------- --&gt;
+---
+
+background-image: url(img/claudio-schwarz-purzlbaum-qjX0QBtDXto-unsplash.jpg)
+background-size: cover
+background-position: right top
+class:  clear, center
+
+
+# Dependency Management
+
+
+---
+
+### Problem
+
+.pull-left[
+Once someone found our files... 
+which of those files are executable and in which order are they to be executed?
+]
+
+.pull-right[
+&lt;img src="img/ikea.jfif" /&gt;
+]
+
+---
+class: middle
+## What's cooking?
+
+.pull-left[
+
+&gt; Arrabbiata sauce, or sugo all'arrabbiata in Italian, is a spicy **sauce** for **pasta** made from **garlic**, **tomatoes**, and dried red **chili** peppers cooked in olive oil. 
+
+.small["Arrabbiata sauce" from Wikipedia under [CC BY-SA 3.0](https://en.wikipedia.org/wiki/Wikipedia:Text_of_Creative_Commons_Attribution-ShareAlike_3.0_Unported_License), emphasis added]
+
+]
+
+--
+
+.pull-right[
+
+
+&gt; 1. Bring 6 quarts of **water** to a boil in a large pot, and add 3 tablespoons **kosher salt**.
+2. Meanwhile, put 4 tablespoons **olive oil** in a large sauté pan over medium heat, [...]
+
+.small[Source: cooking.nytimes.com]
+
+
+
+
+]
+
+---
+
+background-image: url(https://www.gnu.org/graphics/empowered-by-gnu.svg)
+background-size: 20% 38%
+background-position: right top
+
+# Solution: GNU Make
+
+## A Makefile
+
+- contains a number of recipes
+
+- Each recipe contains its ingredients (=dependencies) and commands to create the product
+
+- There is a default recipe (defined entry point)
+
+- By convention, there is an .emph[„all“] recipe to create everything 
+
+- Recipes can depend on other recipes and/or files
+
+---
+
+# Make in RStudio
+
+![](img/rstudio-make.png)
+
+Trigger default make using **build all**
+
+---
+
+# Native R alternative?
+
+Alternative: build automation using the `targets` package (Landau, 2021) 
+
+- using `tar_target(y, f(x))` instead of `y &lt;- f(x)`
+- then `tar_make()` builds/updates all targets
+- like in Make, things are built only if they changed (based on hashes instead of modification dates)
+- built-in visualization of dependency graph 
+
+
+&lt;!-- -----------------------------
+
+Part 3: Containers
+
+--------------------------------- --&gt;
+---
+
+
+background-image: url(img/chris-linnett-jQ6bMceL4Gw-unsplash.jpg)
+background-size: cover
+background-position: right top
+class: left,  clear
+&lt;!-- -----------------------------
+
+Containerization
+
+--------------------------------- --&gt;
+
+# Managing the Computational Environment with &lt;br&gt; Containers
+
+---
+
+
+# The *maybe good enough* way: `renv`
+
+- The collection of installed packages is a _library_ in R
+
+- The R package `renv` (Ushey &amp; Wickham, 2024) separates system library from _project-specific local libraries_ in R
+
+- Key concept: _isolation_ of your project's dependencies from your system and other projects (different projects can use different package versions)
+
+- the `renv.lock` file, which contains meta data about the local library (**share** this with collaborators)
+
+
+
+
+
+---
+class: inverse, middle, center
+# But is this really enough?
+
+Some things live outside R...
+
+---
+class: inverse, middle, center
+
+# Examples of Non-Reproducible Code in R
+
+
+Some examples of non-reproducible code that cannot be captured easily from within a given R environment
+
+---
+
+# 1. Random Numbers
+
+
+
+``` r
+set.seed(1234); 
+sample(1:10, 5) 
+```
+
+--
+
+
+``` r
+2 6 5 8 9 (R3.5)
+```
+
+--
+
+Bugfix in random number generator in R between R 3.5 and R 3.6:
+
+
+
+``` r
+10 6 5 4 1 (R3.6.1)
+```
+
+---
+
+# 1. Random Numbers
+
+Confidence intervals (95%) of a simple regression coefficient estimate (with identical random seed):
+
+.pull-left[
+
+``` r
+[1] "R version 3.5.0 (2018-04-23)"
+
+2.5 % 97.5 %
+ 0.0097 0.3842
+```
+]
+
+.pull-right[
+
+``` r
+ [1] "R version 3.6.1 (2019-07-05)"
+
+ 2.5 % 97.5 %
+ -0.0005 0.3748
+```
+]
+
+.footnote[Note that the results are not reproduced but replicated.]
+
+---
+
+# 2.	Locale-dependent behavior (e.g., English vs Lithuania):
+
+
+``` r
+sort(state.abb) 
+
+[1] "AK" "AL" "AR" "AZ" "CA" "CO" "CT" "DE" "FL" "GA" "HI" "IA" 
+[13] "ID" "IL" "IN" "KY" "KS" "LA" "MA" "MD" "ME" "MI" "MN" "MO" 
+[25] "MS" "MT" "NC" "ND" "NE" "NH" "NY" "NJ" "NM" "NV" "OH" "OK" 
+[37] "OR" "PA" "RI" "SC" "SD" "TN" "TX" "UT" "VA" "VT" "WA" "WI" 
+[49] "WY" "WV"
+```
+
+---
+
+# 3. Defaults change over time
+
+- Loading data has different defaults from R 4.0+
+
+- `read.csv()` now has stringsAsFactors = FALSE
+
+- Earlier strings were converted to factors automatically (with levels sorted by local language) =&gt; non-reproducibility
+
+
+``` r
+c("0", "1", "A", "B", "a", "b")
+```
+
+```
+## [1] "0" "1" "A" "B" "a" "b"
+```
+
+sorted to ` 01aAbB` in German, `01AaBb` in Norwegian, `01ABab` in `Korean`
+
+---
+class: inverse, center, middle
+# There is a need for reproducible computational environments
+
+---
+
+# Docker
+
+A Docker container is like a shareable virtual machine that runs identically on any computer (Linux, macOS, Windows)
+
+- You can either provide a short .emph[recipe] how to create a container (few kilobytes) or 
+- the entire .emph[container] (few gigabytes)
+
+---
+
+# Containers
+
+### Extra benefits
+
+
+- can run interactively: R/Rstudio can run in the container (i.e., there is no need to ever run the analysis in your local computing environment, see Peikert and Brandmaier (2021))
+
+--
+
+- Analyses can be run in different containers (simulating different package versions) to find out what downstream updates broke your code / your results
+
+
+
+&lt;!-- -----------------------------
+
+Part 5: repro package
+
+--------------------------------- --&gt;
+
+
+
+---
+class: clear middle inverse
+
+# The repro package
+
+---
+
+# Example YAML Header in repro
+
+
+``` r
+---
+title: My worst fails
+author: Andreas Brandmaier
+date: 2026-12-14
+repro:
+  packages:
+    - usethis
+    - fs
+    - aaronpeikert/repro@d09def75df
+  scripts:
+    - R/clean.R
+  data:
+    mycars: data/mtcars.csv
+output: html_document
+---
+```
+
+`repro::automate()`
+---
+class: middle, center
+
+# What could possibly go wrong?
+---
+class: center, middle
+
+&lt;img src="img/gpt/tigersharkbulb.png" alt="" width="50%" /&gt;
+
+&lt;small&gt;
+(Now everything runs. But would you even notice if a number changed?)
+&lt;/small&gt;
+
+---
+# Automated Reproducibility Checks
+
+**reproducibleRchunks**
+--
+
+are just like regular R Markdown chunks
+--
+
+but automatically verify reproducibility of computations.
+
+--
+
+no changes to your workflow are required.
+
+---
+class: center, middle
+
+# Reproduction reports (First run)
+
+![](img/reproducibleRchunks/generation-step1.png)
+---
+class: center, middle
+
+# Reproduction reports (Success)
+![](img/reproducibleRchunks/generation-step2.png)
+---
+class: center, middle
+
+# Reproduction reports (Failed)
+
+![](img/reproducibleRchunks/generation-step2-failed.png)
+---
+# How does it work?
+
+
+``` r
+set.seed(42)
+numbers &lt;- sample(1:10, 5)
+```
+
+becomes a serialized JSON file (whose changes are trackable via *git*):
+
+
+{  
+  "type": "integer",  
+  "attributes": {},  
+  "value": [1, 5, 10, 8, 2]  
+}
+
+.footnote[but really, we store a hash fingerprint for privacy and space reasons]
+
+---
+# How does it work? (Continued)
+
+
+![](img/reproducibleRchunks/schema-json-fingerprints.png) 
+---
+
+# What are valid variables?
+
+All of the following variables (`x` of class *integer*, `y` of class *character*, `z` of class *lm*, and `lst` of class *list*) are valid examples for the automated reproducibility checks:
+
+
+``` r
+  x &lt;- 1:10
+  y &lt;- "qr"
+  z &lt;- lm(x~1, method=y)
+  lst &lt;- list(x, y, z)
+```
+
+---
+class: inverse, center, middle
+# What should be reproducible?
+---
+class: inverse, center, middle
+# (Almost) Everything
+---
+## Some things we do not care about
+
+Time information such as:
+- current time or date
+- run time of a model
+- time elapsed for a given computation
+
+Other information that changes between sessions (should be avoided anyhow):
+- user names
+- local paths 
+
+---
+
+class: center
+
+# Extract only necessary bits from a model and verify them
+
+The `broom` package has a generic function `tidy` with model-specific functions (e.g., lm, anova, factanal, glm, lavaan, gam,...) to extract all relevant parameter estimates:
+
+
+``` r
+x &lt;- rnorm(10)
+y &lt;- rnorm(10)
+broom::tidy(lm(y~x))
+```
+
+```
+## # A tibble: 2 × 5
+##   term        estimate std.error statistic p.value
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+## 1 (Intercept)    0.568     0.204      2.79  0.0237
+## 2 x              0.487     0.205      2.38  0.0448
+```
+---
+
+
+# Numerical Precision
+
+&lt;strike&gt;Identical&lt;/strike&gt; Same (enough) results
+
+Usually, we do not care about differences up to some numerical precision
+
+`\(0.000000000741 \approx 0.000000000739\)`
+
+The package uses rounding to all numbers (also nested within objects)
+
+---
+# Attribute Order
+
+
+``` r
+attributes(data.frame(x=c(1,2,3)))
+```
+
+```
+## $names
+## [1] "x"
+## 
+## $class
+## [1] "data.frame"
+## 
+## $row.names
+## [1] 1 2 3
+```
+
+From `?attributes`: Attributes [...] should be thought of as a set and not a vector.
+---
+
+# Cloud-based checks
+
+Checking once on your machine is good. Checking on every *push*, in a clean environment, is better
+
+
+``` r
+reproducibleRchunks::use_github_action()
+```
+
+```
+## GitHub action written to  .github/workflows/reproducibleR.yml .
+```
+
+![](img/reproducibleRchunks/reproduced-brightgreen.svg) or ![](img/reproducibleRchunks/reproduction-failed-red.svg)
+---
+
+![](img/reproducibleRchunks/reproducibleRchunks GitHub reproducibility check.png)
+---
+class: center, middle, inverse
+
+# Take-home message
+
+Four failure points, four tools.
+
+repro ties them together.
+
+reproducibleRchunk catches silent changes.
+
+---
+class: center, middle
+
+
+# Where to start
+
+
+Link to this talk:
+
+&lt;img src="img/qr_talk.svg"&gt;
+---
+
+# Thank you!
+
+Many thanks to the team: **Aaron Peikert**, **Caspar van Lissa**
+
+If you want to engage:
+
+  - Ask us a question via a [github issue](https://github.com/aaronpeikert/repro/issues)
+  - Follow **@brandmaier.bsky.social** or find me on LinkedIn
+  - Read our papers 
+  - Contribute to our **[repro](https://github.com/aaronpeikert/repro)** repository on GitHub or **[reproducibleRchunks](https://github.com/brandmaier/reproducibleRchunks)**
+
+
+
+---
+
+
+# License Information
+
+- This presentation file is distributed under CC0 unless otherwise stated or other sources are included
+- The GNU logo was provided under the Free Art License.
+
+---
+
+# References
+
+.small[
+Bar-Anan, Y. and B. A. Nosek (2012). "Reporting intentional rating of
+the primes predicts priming effects in the affective misattribution
+procedure". In: _Personality and Social Psychology Bulletin_ 38.9, pp.
+1194-1208.
+
+Landau, W. M. (2021). "The targets R package: a dynamic Make-like
+function-oriented pipeline toolkit for reproducibility and
+high-performance computing". In: _Journal of Open Source Software_
+6.57, p. 2959. URL:
+[https://doi.org/10.21105/joss.02959](https://doi.org/10.21105/joss.02959).
+
+Obels, P., D. Lakens, N. A. Coles, et al. (2020). "Analysis of open
+data and computational reproducibility in registered reports in
+psychology". In: _Advances in Methods and Practices in Psychological
+Science_ 3.2, pp. 229-237.
+]
+
+---
+
+# References
+
+.small[
+Peikert, A. and A. M. Brandmaier (2021). "A reproducible data analysis
+workflow with R Markdown, Git, Make, and Docker". In: _Quantitative and
+Computational Methods in Behavioral Sciences_, pp. 1-27.
+]
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="libs/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "slideNumberFormat": "%current%",
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "ratio": "16:9",
+  "countIncrementalSlides": true
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
